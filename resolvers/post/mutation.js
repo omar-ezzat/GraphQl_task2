@@ -1,10 +1,9 @@
 import Post    from "../../models/Post.js";
 import Comment from "../../models/Comment.js";
-import { GraphQLError } from "graphql"; // ← add this
+import { GraphQLError } from "graphql"; 
 
 export const postMutation = {
   addPost: (_, { input }, context) => {
-    // ← this check is missing, add it!
     if (!context.user || !context.user.id) {
       throw new GraphQLError("You must be logged in", {
         extensions: { http: { status: 401 } },
